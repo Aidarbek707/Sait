@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>Мектептин иш планы</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #4a7cff, #6dd5fa);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeDown 1s ease;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            animation: fadeUp 1.2s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4a7cff;
+            color: white;
+            padding: 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        tr:hover {
+            background: #f0f5ff;
+            transform: scale(1.01);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* МОДАЛ СТИЛЬ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: fadeUp 0.5s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+            color: #4a7cff;
+        }
+
+        .modal p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📘 Мектептин иш планы</h1>
+
+<div class="table-box">
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Иш-чара</th>
+            <th>Сүрөттөмө</th>
+            <th>Күнү</th>
+            <th>Жооптуу</th>
+        </tr>
+
+        <tr onclick="showInfo('Сапка тизилүү', 'Апталык линейка', '10.09.2025', 'Директор')">
+            <td>1</td>
+            <td>Сапка тизилүү</td>
+            <td>Апталык линейка</td>
+            <td>10.09.2025</td>
+            <td>Директор</td>
+        </tr>
+
+        <tr onclick="showInfo('Ата-эне жыйыны', 'Жалпы жыйын', '15.09.2025', 'Класс жетекчи')">
+            <td>2</td>
+            <td>Ата-эне жыйыны</td>
+            <td>Жалпы жыйын</td>
+            <td>15.09.2025</td>
+            <td>Класс жетекчи</td>
+        </tr>
+    </table>
+</div>
+
+<!-- МОДАЛ -->
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p><strong>Сүрөттөмө:</strong> <span id="modalDesc"></span></p>
+        <p><strong>Күнү:</strong> <span id="modalDate"></span></p>
+        <p><strong>Жооптуу:</strong> <span id="modalPerson"></span></p>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalDate = document.getElementById("modalDate");
+    const modalPerson = document.getElementById("modalPerson");
+
+    function showInfo(title, desc, date, person) {
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalDate.textContent = date;
+        modalPerson.textContent = person;
+        modal.style.display = "block";
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+    }
+
+    // Модалдын сыртты басканда жабуу
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
